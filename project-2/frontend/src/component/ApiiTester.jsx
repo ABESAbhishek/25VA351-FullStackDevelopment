@@ -42,8 +42,8 @@ function statusColor(status) {
 }
 
 function ApiTester() {
-  const [method, setMethod] = useState('PUT')
-  const [url, setUrl] = useState('http://localhost:3002/users/1')
+  const [method, setMethod] = useState('GET')
+  const [url, setUrl] = useState('http://localhost:3002/users')
   const [body, setBody] = useState('{\n  "name": "Aman",\n  "email": "aman@example.com"\n}')
   const [response, setResponse] = useState(null)
   const [status, setStatus] = useState(null)
