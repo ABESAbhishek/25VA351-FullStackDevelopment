@@ -12,10 +12,7 @@ const connectDb = async () => {
     console.log("MongoDB connected");
   } catch (error) {
     console.error("MongoDB connection failed:", error.message);
-    console.error("Atlas is rejecting the network/TLS connection.");
-    console.error("Whitelist this public IP in Atlas Network Access:");
-    console.error("117.55.241.164");
-    console.error("If the IP is already allowed, verify the database username and password.");
+    console.error("Check the MongoDB connection string, database credentials, and Atlas Network Access settings.");
     process.exit(1);
   }
 };
