@@ -54,7 +54,7 @@ npm install
 npm start
 ```
 
-Set a valid MongoDB connection string in `.env`. This lab requires MongoDB and uses port 3002 by default.
+Set a valid MongoDB connection string in `.env`. This lab requires MongoDB and uses port 3003 by default.
 
 ## Frontend
 
