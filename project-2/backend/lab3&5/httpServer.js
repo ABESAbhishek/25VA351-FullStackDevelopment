@@ -21,14 +21,20 @@ const sendJson = (res, status, data) => {
 
 const readJsonBody = (req) => new Promise((resolve, reject) => {
   let body = "";
+  let tooLarge = false;
   req.on("data", (chunk) => {
+    if (tooLarge) return;
     body += chunk;
-    if (body.length > 1024 * 1024) {
-      reject(Object.assign(new Error("Request body is too large"), { statusCode: 413 }));
-      req.destroy();
+    if (Buffer.byteLength(body, "utf8") > 1024 * 1024) {
+      tooLarge = true;
+      body = "";
     }
   });
   req.on("end", () => {
+    if (tooLarge) {
+      reject(Object.assign(new Error("Request body is too large"), { statusCode: 413 }));
+      return;
+    }
     try {
       resolve(body ? JSON.parse(body) : {});
     } catch {
