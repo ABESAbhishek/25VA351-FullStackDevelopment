@@ -1,0 +1,46 @@
+name: Workshop project checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, fix/fullstack-workshop-audit]
+
+jobs:
+  frontend-builds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            project-2/frontend/package-lock.json
+            project-2/project 2/frontend/package-lock.json
+      - name: Build Lab frontend
+        working-directory: project-2/frontend
+        run: npm ci && npm run build
+      - name: Build PeopleOS frontend
+        working-directory: project-2/project 2/frontend
+        run: npm ci && npm run build
+
+  backend-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Labs 3 and 5
+        working-directory: project-2/backend/lab3&5
+        run: node --check httpServer.js
+      - name: Check Lab 6
+        working-directory: project-2/backend/lab6
+        run: npm ci && npm run check
+      - name: Check Lab 7
+        working-directory: project-2/backend/lab7
+        run: npm ci && node --check index.js && node --check db.js && node --check modals/employee.js
+      - name: Check PeopleOS backend
+        working-directory: project-2/project 2/backend
+        run: npm ci && node --check server.js && node --check db.js
