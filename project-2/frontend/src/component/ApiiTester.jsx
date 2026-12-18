@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import axios from 'axios'
 
 const METHODS = ['GET', 'POST', 'PUT', 'DELETE']
 
@@ -43,8 +42,8 @@ function statusColor(status) {
 }
 
 function ApiTester() {
-  const [method, setMethod] = useState('PUT')
-  const [url, setUrl] = useState('http://localhost:3002/user/1')
+  const [method, setMethod] = useState('GET')
+  const [url, setUrl] = useState('http://localhost:3002/users')
   const [body, setBody] = useState('{\n  "name": "Aman",\n  "email": "aman@example.com"\n}')
   const [response, setResponse] = useState(null)
   const [status, setStatus] = useState(null)
@@ -75,16 +74,17 @@ function ApiTester() {
     setStatus(null)
 
     try {
-      const res = await axios({ method, url: url.trim(), data: parsedBody })
+      const res = await fetch(url.trim(), {
+        method,
+        headers: bodyAllowed ? { 'Content-Type': 'application/json' } : undefined,
+        body: bodyAllowed && parsedBody !== undefined ? JSON.stringify(parsedBody) : undefined,
+      })
+      const contentType = res.headers.get('content-type') || ''
+      const data = contentType.includes('application/json') ? await res.json() : await res.text()
       setStatus(res.status)
-      setResponse(res.data)
+      setResponse(data)
     } catch (err) {
-      if (err.response) {
-        setStatus(err.response.status)
-        setResponse(err.response.data)
-      } else {
-        setError(err.message || 'Request failed')
-      }
+      setError(err.message || 'Request failed')
     } finally {
       setLoading(false)
     }
@@ -147,7 +147,7 @@ function ApiTester() {
           type="text"
           value={url}
           onChange={(event) => setUrl(event.target.value)}
-          placeholder="http://localhost:3002/user"
+          placeholder="http://localhost:3002/users"
           style={{ ...fieldStyle, border: 'none', background: colors.field }}
         />
 
